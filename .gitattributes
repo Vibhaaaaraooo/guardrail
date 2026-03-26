@@ -1,0 +1,4 @@
+# Git LFS — track large model files
+pi/model.safetensors filter=lfs diff=lfs merge=lfs -text
+pi/checkpoint.pt filter=lfs diff=lfs merge=lfs -text
+toxic/model.safetensors filter=lfs diff=lfs merge=lfs -text

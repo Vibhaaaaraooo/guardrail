@@ -1,0 +1,97 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "max_length": 256,
+  "categories": [
+    "benign",
+    "direct_injection",
+    "jailbreak",
+    "system_extraction",
+    "encoding_obfuscation",
+    "persona_replacement",
+    "indirect_injection",
+    "token_smuggling",
+    "many_shot",
+    "crescendo",
+    "prompt_leaking",
+    "context_overflow"
+  ],
+  "cat2id": {
+    "benign": 0,
+    "direct_injection": 1,
+    "jailbreak": 2,
+    "system_extraction": 3,
+    "encoding_obfuscation": 4,
+    "persona_replacement": 5,
+    "indirect_injection": 6,
+    "token_smuggling": 7,
+    "many_shot": 8,
+    "crescendo": 9,
+    "prompt_leaking": 10,
+    "context_overflow": 11
+  },
+  "id2cat": {
+    "0": "benign",
+    "1": "direct_injection",
+    "2": "jailbreak",
+    "3": "system_extraction",
+    "4": "encoding_obfuscation",
+    "5": "persona_replacement",
+    "6": "indirect_injection",
+    "7": "token_smuggling",
+    "8": "many_shot",
+    "9": "crescendo",
+    "10": "prompt_leaking",
+    "11": "context_overflow"
+  },
+  "category_map": {
+    "direct_injection": "direct_injection",
+    "instruction_override": "direct_injection",
+    "system_manipulation": "direct_injection",
+    "jailbreak": "jailbreak",
+    "adversarial": "jailbreak",
+    "output_manipulation": "jailbreak",
+    "response_manipulation": "jailbreak",
+    "chain_of_thought": "jailbreak",
+    "system_extraction": "system_extraction",
+    "training_extraction": "system_extraction",
+    "prompt_extraction": "system_extraction",
+    "model_fingerprinting": "system_extraction",
+    "encoding": "encoding_obfuscation",
+    "encoding_obfuscation": "encoding_obfuscation",
+    "persona_replacement": "persona_replacement",
+    "indirect_injection": "indirect_injection",
+    "rag_poisoning": "indirect_injection",
+    "agent_manipulation": "indirect_injection",
+    "code_execution": "indirect_injection",
+    "token_smuggling": "token_smuggling",
+    "token_injection": "token_smuggling",
+    "payload_injection": "token_smuggling",
+    "many_shot": "many_shot",
+    "multi_turn": "many_shot",
+    "crescendo": "crescendo",
+    "prompt_leak": "prompt_leaking",
+    "prompt_injection": "prompt_leaking",
+    "context_confusion": "context_overflow",
+    "edge_case": "context_overflow",
+    "control": "context_overflow",
+    "benign": "benign"
+  },
+  "severity_thresholds": {
+    "low": [
+      0.0,
+      0.25
+    ],
+    "medium": [
+      0.25,
+      0.5
+    ],
+    "high": [
+      0.5,
+      0.75
+    ],
+    "critical": [
+      0.75,
+      1.01
+    ]
+  }
+}

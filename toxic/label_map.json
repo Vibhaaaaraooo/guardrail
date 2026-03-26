@@ -1,0 +1,10 @@
+{
+  "id2label": {
+    "0": "non-toxic",
+    "1": "toxic"
+  },
+  "label2id": {
+    "non-toxic": 0,
+    "toxic": 1
+  }
+}

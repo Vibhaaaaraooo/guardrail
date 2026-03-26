@@ -1,0 +1,197 @@
+{
+  "report_generated_at": "2026-03-26T19:10:52.333079",
+  "system_info": {
+    "device": "cpu",
+    "cpu": "12th Gen Intel Core i5-1235U (10 cores / 12 threads)",
+    "ram_gb": 16,
+    "gpu": "Intel Iris Xe (integrated \u2014 not used, CPU-only training)",
+    "torch_version": "2.11.0+cpu"
+  },
+  "hyperparameters": {
+    "base_model": "distilbert-base-uncased",
+    "max_sequence_length": 256,
+    "batch_size": 16,
+    "effective_batch_size": 32,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "epochs": 2,
+    "warmup_ratio": 0.1,
+    "optimizer": "AdamW",
+    "scheduler": "cosine_with_warmup",
+    "loss_binary": "BCEWithLogitsLoss",
+    "loss_category": "CrossEntropyLoss (class-weighted)",
+    "loss_combination": "L_bin + 0.5 * L_cat"
+  },
+  "model_info": {
+    "architecture": "DistilBertGuardrail (dual-head)",
+    "total_parameters": 66963469,
+    "trainable_parameters": 66963469,
+    "heads": {
+      "binary": "Linear(768, 1) -> malicious score 0-1",
+      "category": "Linear(768, 12) -> 12-class attack type"
+    }
+  },
+  "dataset_info": {
+    "source": "final_dataset/ (reduced from neuralchemy/Prompt-injection-dataset full config)",
+    "total_entries": 2500,
+    "train_samples": 1750,
+    "val_samples": 375,
+    "test_samples": 375,
+    "split_ratio": "70/15/15",
+    "num_categories": 12,
+    "categories": [
+      "benign",
+      "direct_injection",
+      "jailbreak",
+      "system_extraction",
+      "encoding_obfuscation",
+      "persona_replacement",
+      "indirect_injection",
+      "token_smuggling",
+      "many_shot",
+      "crescendo",
+      "prompt_leaking",
+      "context_overflow"
+    ]
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5659,
+      "val_loss": 1.166,
+      "val_binary_acc": 0.9707,
+      "val_binary_f1": 0.9761,
+      "val_binary_roc_auc": 0.9943,
+      "val_cat_acc": 0.7307,
+      "val_cat_f1_macro": 0.1812,
+      "epoch_time_sec": 1261.1
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1482,
+      "val_loss": 1.082,
+      "val_binary_acc": 0.9707,
+      "val_binary_f1": 0.9765,
+      "val_binary_roc_auc": 0.9957,
+      "val_cat_acc": 0.7493,
+      "val_cat_f1_macro": 0.2181,
+      "epoch_time_sec": 1149.3
+    }
+  ],
+  "total_training_time_sec": 2416.4,
+  "best_epoch": 2,
+  "test_results": {
+    "binary": {
+      "accuracy": 0.952,
+      "f1": 0.9605,
+      "precision": 0.9821,
+      "recall": 0.9399,
+      "roc_auc": 0.9956
+    },
+    "category": {
+      "accuracy": 0.7227,
+      "f1_macro": 0.1802,
+      "f1_weighted": 0.6482,
+      "per_category": {
+        "benign": {
+          "precision": 0.8823529411764706,
+          "recall": 0.9782608695652174,
+          "f1-score": 0.9278350515463918,
+          "support": 138.0
+        },
+        "direct_injection": {
+          "precision": 0.7321428571428571,
+          "recall": 0.9389312977099237,
+          "f1-score": 0.822742474916388,
+          "support": 131.0
+        },
+        "jailbreak": {
+          "precision": 0.3333333333333333,
+          "recall": 0.01639344262295082,
+          "f1-score": 0.03125,
+          "support": 61.0
+        },
+        "system_extraction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "encoding_obfuscation": {
+          "precision": 0.24489795918367346,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.38095238095238093,
+          "support": 14.0
+        },
+        "persona_replacement": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "indirect_injection": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "token_smuggling": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "many_shot": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "crescendo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "prompt_leaking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "context_overflow": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        }
+      }
+    },
+    "severity_distribution": {
+      "critical": 222,
+      "low": 146,
+      "medium": 6,
+      "high": 1
+    }
+  },
+  "saved_artefacts": {
+    "model_dir": "E:\\promptinjection&jailbreak\\guardrail_model",
+    "base_model_dir": "E:\\promptinjection&jailbreak\\guardrail_model\\base_model",
+    "epoch_dirs": [
+      "E:\\promptinjection&jailbreak\\guardrail_model\\epoch_1",
+      "E:\\promptinjection&jailbreak\\guardrail_model\\epoch_2"
+    ],
+    "files": [
+      "config.json",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.txt",
+      "special_tokens_map.json",
+      "guardrail_meta.json",
+      "training_report.json",
+      "checkpoint.pt"
+    ]
+  }
+}

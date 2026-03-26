@@ -1,0 +1,19 @@
+{
+  "data_dir": "e:\\toxicity\\data",
+  "train_subsample": 50000,
+  "val_subsample": 10000,
+  "test_subsample": 10000,
+  "toxicity_threshold": 0.5,
+  "max_length": 128,
+  "model_name": "distilbert-base-uncased",
+  "num_labels": 2,
+  "batch_size": 32,
+  "learning_rate": 3e-05,
+  "weight_decay": 0.01,
+  "epochs": 3,
+  "warmup_ratio": 0.1,
+  "max_grad_norm": 1.0,
+  "seed": 42,
+  "output_dir": "e:\\toxicity\\toxicity_model",
+  "report_path": "e:\\toxicity\\model_report.md"
+}
